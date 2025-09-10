@@ -23,7 +23,7 @@ class AbrigoAnimais {
     const setAnimais = new Set();
     for (const animal of animaisOrdem) {
       if (!this.animais[animal] || setAnimais.has(animal)) {
-        return { erro: 'Animal inválido' };
+        return { erro: 'Animal inválido!' };
       }
       setAnimais.add(animal);
     }
@@ -40,7 +40,7 @@ class AbrigoAnimais {
     };
 
     if (!validarBrinquedos(brinquedos1) || !validarBrinquedos(brinquedos2)) {
-      return { erro: 'Brinquedo inválido' };
+      return { erro: 'Brinquedo inválido!' };
     }
 
     const isSubsequence = (animalBrinquedos, pessoaBrinquedos) => {
