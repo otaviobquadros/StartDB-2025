@@ -16,12 +16,10 @@ class AbrigoAnimais {
   }
 
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
-    // Validação básica
     const brinquedos1 = brinquedosPessoa1.split(',').map(b => b.trim());
     const brinquedos2 = brinquedosPessoa2.split(',').map(b => b.trim());
     const animaisOrdem = ordemAnimais.split(',').map(a => a.trim());
 
-    // Validar duplicatas e validade dos animais
     const setAnimais = new Set();
     for (const animal of animaisOrdem) {
       if (!this.animais[animal] || setAnimais.has(animal)) {
@@ -30,7 +28,6 @@ class AbrigoAnimais {
       setAnimais.add(animal);
     }
 
-    // Validar brinquedos válidos e duplicatas por pessoa
     const validarBrinquedos = (brinquedos) => {
       const set = new Set();
       for (const b of brinquedos) {
@@ -46,7 +43,6 @@ class AbrigoAnimais {
       return { erro: 'Brinquedo inválido' };
     }
 
-    // Função para verificar se brinquedos da pessoa contém os brinquedos do animal na ordem desejada
     const isSubsequence = (animalBrinquedos, pessoaBrinquedos) => {
       let i = 0;
       for (const brinquedo of pessoaBrinquedos) {
@@ -57,11 +53,9 @@ class AbrigoAnimais {
       return i === animalBrinquedos.length;
     };
 
-    // Contadores de animais por pessoa
     const animaisPessoa1 = [];
     const animaisPessoa2 = [];
 
-    // Resultado intermediário
     const resultado = [];
 
     for (const animal of animaisOrdem) {
@@ -73,7 +67,6 @@ class AbrigoAnimais {
       let pessoa2Tem = false;
 
       if (animal === 'Loco') {
-        // Loco não se importa com ordem se tiver companhia
         const locoTemCompanhia = animaisOrdem.length > 1;
         const locoBrinquedos = this.animais['Loco'].brinquedos;
 
@@ -85,18 +78,15 @@ class AbrigoAnimais {
           pessoa2Tem = isSubsequence(brinquedosAnimal, brinquedos2);
         }
       } else if (tipoAnimal === 'gato') {
-        // Para gatos: devem ter exatamente os brinquedos do animal, na ordem, sem extras
         const brinquedosFiltrados1 = brinquedos1.filter(b => brinquedosAnimal.includes(b));
         const brinquedosFiltrados2 = brinquedos2.filter(b => brinquedosAnimal.includes(b));
         pessoa1Tem = JSON.stringify(brinquedosAnimal) === JSON.stringify(brinquedosFiltrados1);
         pessoa2Tem = JSON.stringify(brinquedosAnimal) === JSON.stringify(brinquedosFiltrados2);
       } else {
-        // Cães e outros animais
         pessoa1Tem = isSubsequence(brinquedosAnimal, brinquedos1);
         pessoa2Tem = isSubsequence(brinquedosAnimal, brinquedos2);
       }
 
-      // Regra 4: Se ambas as pessoas tiverem condições, animal fica no abrigo
       if (pessoa1Tem && pessoa2Tem) {
         resultado.push(`${animal} - abrigo`);
       } else if (pessoa1Tem) {
@@ -118,7 +108,6 @@ class AbrigoAnimais {
       }
     }
 
-    // Ordenar resultado alfabeticamente pelo nome do animal
     resultado.sort((a, b) => a.localeCompare(b));
 
     return { lista: resultado };
